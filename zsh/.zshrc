@@ -274,3 +274,10 @@ function codex claude() (
 )
 
 command -v batcat >/dev/null 2>&1 && alias cat='batcat'  # bat
+
+# Hermes TUI with the pet, in a kitty window (the pet needs the kitty graphics protocol; half-blocks
+# elsewhere look bad). display.pet.enabled stays false by default: this turns it on for the session
+# and off again when hermes exits. Closing the window abruptly leaves it on: run `hermes pets off`.
+hermes-pet() {
+  kitty --detach sh -c 'hermes pets select hermes >/dev/null 2>&1; hermes "$@"; hermes pets off >/dev/null 2>&1' sh "$@"
+}
